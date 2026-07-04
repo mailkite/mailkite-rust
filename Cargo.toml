@@ -1,0 +1,27 @@
+[package]
+name = "mailkite"
+version = "0.13.0"
+edition = "2021"
+license = "MIT"
+description = "Official MailKite SDK for Rust — inbound email → webhook, sending, templates, broadcasts, at-rest encryption, and webhook signature verification."
+repository = "https://github.com/mailkite/mailkite-rust"
+readme = "README.md"
+keywords = ["email", "mailkite", "webhook", "smtp", "transactional"]
+categories = ["email", "api-bindings"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = "2"
+rsa = { version = "0.9", features = ["pem"] }
+aes-gcm = "0.10"
+hmac = "0.12"
+sha2 = "0.10"
+base64 = "0.22"
+rand = "0.8"
+
+# The cross-language conformance runner — an example (not a bin) so `cargo install mailkite`
+# installs no stray binary. Run locally with `cargo run --example conformance`.
+[[example]]
+name = "conformance"
+path = "conformance/main.rs"
